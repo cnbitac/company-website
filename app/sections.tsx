@@ -1,4 +1,5 @@
 "use client";
+import { ProductPhoto, PumpExample } from "./industrial";
 import { useState, type SubmitEvent } from "react";
 import {
   ArrowUpRight,
@@ -297,11 +298,13 @@ export default function Secondary({ page, en, href }: Props) {
             ][i];
             return (
               <section className="product-detail" id={p.id} key={p.id}>
-                <div className={"product-symbol symbol-" + i}>
-                  <p.Icon strokeWidth={0.8} />
-                  <span>{p.code}</span>
-                  <b>{p.name}</b>
-                </div>
+                {i === 0 ? <ProductPhoto lang={en ? "en" : "zh"} /> : (
+                  <div className={"product-symbol symbol-" + i}>
+                    <p.Icon strokeWidth={0.8} />
+                    <span>{p.code}</span>
+                    <b>{p.name}</b>
+                  </div>
+                )}
                 <div>
                   <p className="eyebrow">{p.name.toUpperCase()}</p>
                   <h2>{t(p.zh, p.en)}</h2>
@@ -377,6 +380,7 @@ export default function Secondary({ page, en, href }: Props) {
             "Connect changing equipment conditions with diagnostics and maintenance planning. Every site is different; reliable decisions depend on data and experience.",
           )}
         />
+        <PumpExample lang={en ? "en" : "zh"} />
         <div className="industry-grid wrap">
           {industries.map((p, i) => {
             const Icon = icons[i];

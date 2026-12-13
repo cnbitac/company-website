@@ -24,6 +24,15 @@ export default function RuleKnowledge({ lang, view = 'overview' }: { lang: SiteL
       const Icon = icons[i % icons.length];
       return <article key={title}><Icon size={24} aria-hidden="true"/><h3>{title}</h3><p>{body}</p></article>;
     })}</div>
-    {detail ? <><div className="rules-delivery"><p>{c.commercial}</p><a href="/brochures/linkedti-brochure-2026.pdf" className="rules-link" download><Download size={18}/>{c.download}</a></div><p className="rules-note">{c.scope}</p></> : <a className="rules-link" href={`${languagePath(lang, 'products')}#diagnostic-rules`}>{c.link}<ArrowUpRight size={18}/></a>}
+    {detail ? <><div className="rules-delivery"><p>{c.commercial}</p><div className="rules-downloads">
+        <a href={lang === 'en' ? '/brochures/linkedti-brochure-2026-en.pdf' : '/brochures/linkedti-brochure-2026.pdf'} className="rules-link" download><Download size={18}/>{c.download}</a>
+        <a href={lang === 'zh' ? '/brochures/linkedti-catalog-2026.pdf' : '/brochures/linkedti-catalog-2026-en.pdf'} className="rules-link" download><Download size={18}/>{{
+          zh: '下载产品手册（中文 PDF）',
+          en: 'Download the product catalog (English PDF)',
+          ja: '製品カタログをダウンロード（英語 PDF）',
+          de: 'Produktkatalog herunterladen (PDF auf Englisch)',
+          ar: 'تنزيل دليل المنتجات (ملف PDF باللغة الإنجليزية)',
+        }[lang]}</a>
+      </div></div><p className="rules-note">{c.scope}</p></> : <a className="rules-link" href={`${languagePath(lang, 'products')}#diagnostic-rules`}>{c.link}<ArrowUpRight size={18}/></a>}
   </section>;
 }

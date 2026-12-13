@@ -1,4 +1,5 @@
 'use client';
+import { HeroPhoto, ProductSpotlight, PumpExample } from "./industrial";
 import RuleKnowledge, { RulesWorkflow } from "./rule-knowledge";
 import LanguageSwitcher from './languages';
 import { useEffect, useState, type SubmitEvent } from 'react';
@@ -521,7 +522,7 @@ export default function JapaneseSite({ page }: { page: PageKey }) {
                   <span>診断から現場確認へ</span>
                 </div>
               </div>
-              <Diagram />
+              <HeroPhoto lang="ja" />
             </section>
             <div className="principle-bar">
               <div className="wrap">
@@ -530,16 +531,19 @@ export default function JapaneseSite({ page }: { page: PageKey }) {
               </div>
             </div>
             <section className="section wrap">
-              <div className="section-heading">
-                <h2>
-                  現場に合わせて組み合わせる、
-                  <br />
-                  4つの技術。
-                </h2>
-                <p>
-                  センサー、ゲートウェイ、ソフトウェア、AI
-                  を既存の設備と保全業務に合わせて構成します。
-                </p>
+              <div className="architecture-intro">
+                <div className="section-heading">
+                  <h2>
+                    現場に合わせて組み合わせる、
+                    <br />
+                    4つの技術。
+                  </h2>
+                  <p>
+                    センサー、ゲートウェイ、ソフトウェア、AI
+                    を既存の設備と保全業務に合わせて構成します。
+                  </p>
+                </div>
+                <Diagram />
               </div>
               <ProductCards />
             </section>
@@ -601,7 +605,8 @@ export default function JapaneseSite({ page }: { page: PageKey }) {
               title="計測から診断、保全の行動まで。"
               body="Aura、Conflux、Euda、Agent を組み合わせ、現場の設備、制御システム、保全体制に合わせた構成をご提案します。仕様と対応範囲は個別の要件に応じて確認します。"
             />
-            <section className="wrap">
+            <ProductSpotlight lang="ja" />
+            <section className="section wrap">
               <ProductCards />
             </section>
             <section className="section wrap ja-product-details">
@@ -642,6 +647,7 @@ export default function JapaneseSite({ page }: { page: PageKey }) {
               title="現場ごとの課題に、具体的な判断を。"
               body="重要設備の状態変化を捉え、監視、診断、保全計画をつなぎます。鉄鋼は実際の導入事例、その他は各分野での活用イメージです。"
             />
+            <PumpExample lang="ja" />
             <div className="industry-grid wrap">
               {industries.map(([industry, title, body], i) => (
                 <article

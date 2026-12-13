@@ -1,4 +1,5 @@
 "use client";
+import { HeroPhoto } from "./industrial";
 import { useEffect } from "react";
 import JapaneseSite from "./japanese";
 import Assessment from "./assessment";
@@ -231,65 +232,141 @@ function BilingualSite({ page, lang }: { page: PageKey; lang: "zh" | "en" }) {
                 <div className="eyebrow">
                   <span />
                   {t(
-                    "工业设备状态监测与预测性维护",
-                    "CONDITION MONITORING & PREDICTIVE MAINTENANCE",
+                    "关键旋转设备 · 预测性维护",
+                    "PREDICTIVE MAINTENANCE FOR ROTATING EQUIPMENT",
                   )}
                 </div>
-                <h1 className="brand-promise">
-                  {t("不是多一件事要管，", "Not one more thing to manage.")}
+                <h1 className="brand-promise" lang="en">
+                  Beyond Monitoring.
                   <br />
-                  <em>{t("而是少一件事要做。", "One less thing to do.")}</em>
+                  <em>Built for Control.</em>
                 </h1>
+                {!en && <h2 className="hero-subtitle">让中控看见异常，让检修提前安排。</h2>}
                 <p>
                   {t(
-                    "让设备健康管理融入现有自动化系统。交泰智能结合设备机理与 AI，提前发现异常、辅助故障诊断，让运维少些反复排查，多些从容安排。",
-                    "Bring equipment health into your existing automation. LinkedTi combines equipment physics and AI to detect emerging problems and support fault diagnosis—so maintenance teams spend less time troubleshooting and more time planning ahead.",
+                    "电机、水泵和齿轮箱的振动变化，可以提前提示磨损。交泰把设备状态接入已有控制系统，让值班员看到报警，让维修班组有时间复核异常、备好配件、安排检修。",
+                    "Changes in vibration can reveal wear in motors, pumps and gearboxes. LinkedTi brings equipment health into your control system so operators see alarms and maintenance crews have time to investigate, order parts and schedule repairs.",
                   )}
                 </p>
                 <div className="actions">
-                  <a className="button primary" href={href("products")}>
-                    {t("探索产品与技术", "Explore our technology")}
+                  <a className="button primary" href="#integration">
+                    {t("看设备如何接入中控", "See how it connects")}
                     <ArrowUpRight size={19} />
                   </a>
-                  <a className="text-link" href={href("contact")}>
-                    {t("与技术团队交流", "Talk to our team")}
+                  <a className="text-link" href="#field-case">
+                    {t("看辊道轴承案例", "Read the bearing case")}
                     <ArrowRight size={18} />
                   </a>
                 </div>
                 <div className="hero-notes">
-                  <span>PLC / DCS</span>
-                  <span>{t("机理 + AI", "PHYSICS + AI")}</span>
-                  <span>{t("运维闭环", "MAINTENANCE WORKFLOWS")}</span>
+                  <span>{t("软硬一体", "Integrated hardware and software")}</span>
+                  <span>{t("控管融合", "Control and maintenance")}</span>
+                  <span>{t("AI 协同", "AI-assisted teamwork")}</span>
                 </div>
               </div>
-              <FlowVisual en={en} />
+              <HeroPhoto lang={lang} />
             </section>
-            <div className="principle-bar">
-              <div className="wrap">
-                <span>
-                  {t("立足现场，连接智能。", "Built for the field. Connected by intelligence.")}
-                </span>
-                <p>
-                  Aura <i>→</i> Conflux <i>→</i> Euda <i>→</i> Agent
-                </p>
-              </div>
-            </div>
-            <section className="section wrap" id="products">
+            <section className="section wrap" id="integration">
               <div className="section-heading">
                 <div>
-                  <p className="eyebrow">01 / {t("产品体系", "PRODUCT ECOSYSTEM")}</p>
+                  <p className="eyebrow">{t("控管融合 · 水泵应用示意", "CONTROL INTEGRATION · PUMP EXAMPLE")}</p>
+                  <h2>{t("一台水泵振动升高，谁先知道？", "A pump starts vibrating. Who sees it first?")}</h2>
+                </div>
+                <p>{t("同一个异常，在中控室是一条设备报警，在维修班组是一项待复核的任务。两边说的是同一台泵。", "Operators need an alarm on the pump they already supervise. Maintenance needs evidence to check that same pump. Both start with the same change in vibration.")}</p>
+              </div>
+              <div className="integration-grid">
+                <article>
+                  <span>Sense · Aura</span>
+                  <h3>{t("在轴承座上看见变化", "Measure at the bearing housing")}</h3>
+                  <p>{t("Aura 无线温振传感器记录测点的振动和温度。工程师对照相近工况下的历史趋势，判断这次升高是否值得检查。", "An Aura wireless sensor records vibration and temperature at the bearing housing. Engineers compare readings under similar operating conditions to decide whether the rise needs investigation.")}</p>
+                </article>
+                <article>
+                  <span>Control · Conflux</span>
+                  <h3>{t("让当班人员在中控看到报警", "Bring the alarm to the control room")}</h3>
+                  <p>{t("Conflux 在边缘按配置执行局部逻辑，将状态和报警送入现有 PLC / DCS。需要联动时，由现场控制系统按项目确认的逻辑响应。", "Conflux runs configured local logic and passes status and alarms to the existing PLC or DCS. Where a control response is required, the plant system acts according to the agreed logic.")}</p>
+                </article>
+                <article>
+                  <span>Collaborate · Euda + Agent</span>
+                  <h3>{t("让维修班组带着线索去复核", "Give the crew a starting point")}</h3>
+                  <p>{t("工程师在 Euda 查看趋势和频谱，决定检查哪个部位。按项目配置的 Agent 辅助整理分析记录和报告，复核结果随工单交给下一班。", "Engineers review trends and spectra in Euda and decide where to inspect. A project-configured agent helps prepare notes and reports. The work order carries the findings into the next shift.")}</p>
+                </article>
+              </div>
+            </section>
+            <section className="section wrap" id="field-case">
+              <div className="section-heading">
+                <div>
+                  <p className="eyebrow">{t("项目实践", "IN PRACTICE")}</p>
                   <h2>
-                    {t("从现场感知，", "From the field,")}
-                    <br />
-                    {t("到智能协同。", "to intelligent action.")}
+                    {t("振动先给出了线索。", "The vibration told the story first.")}
                   </h2>
                 </div>
-                <p>
-                  {t(
-                    "按现场需求组合传感器、网关、软件与 AI 能力，融入客户已有的自动化和运维体系。",
-                    "Combine sensors, gateways, software, and AI to fit your site and work within your existing automation and maintenance systems.",
-                  )}
-                </p>
+              </div>
+              <a className="case-feature" href={href("applications")}>
+                <div className="case-marker">
+                  <span>Fe</span>
+                  <small>STEEL INDUSTRY</small>
+                </div>
+                <div>
+                  <span className="pill">
+                    {t("钢铁 · 真实项目实践", "STEEL · PROJECT EXPERIENCE")}
+                  </span>
+                  <h3>
+                    {t(
+                      "巡检未见明显异常，检修确认轴承损伤。",
+                      "No obvious signs on inspection. Bearing damage confirmed during maintenance.",
+                    )}
+                  </h3>
+                  <p>
+                    {t(
+                      "交泰通过振动监测与故障分析识别轧机辊道轴承损伤线索。随后拆检确认滚珠损伤，客户及时完成更换。",
+                      "Vibration monitoring and analysis identified signs of bearing damage in a rolling mill roller table. A subsequent inspection confirmed damage to the bearing balls, and the customer replaced the bearing.",
+                    )}
+                  </p>
+                </div>
+                <ArrowUpRight className="case-arrow" />
+              </a>
+            </section>
+            <section className="software-section">
+              <div className="wrap">
+                <div className="section-heading"><h2>{t("提前知道，现场有什么不同？", "What changes when you know earlier?")}</h2></div>
+                <div className="integration-grid">
+                  <article>
+                    <span lang="en">Make Operations Predictable.</span>
+                    <h3>{t("把检修排进生产计划", "Schedule the work around production")}</h3>
+                    <p>{t("及早发现劣化迹象，班组就有时间核查备件、协调人手，选择合适的检修窗口。", "Earlier signs of wear give crews time to check spares, assign people and agree on a maintenance window.")}</p>
+                  </article>
+                  <article>
+                    <span lang="en">Make Industrial Work Better.</span>
+                    <h3>{t("让夜班接得住上一班的判断", "Give the next shift a head start")}</h3>
+                    <p>{t("哪个测点异常、上次查过什么、接下来该看哪里，都能随工单交接。让工程师少花时间找记录，多花时间做判断。", "The next shift can see which point changed, what was checked and where to look next. Engineers spend less time chasing records and more time on the equipment.")}</p>
+                  </article>
+                  <article>
+                    <span lang="en">Make Assets Live Longer.</span>
+                    <h3>{t("趁局部磨损时安排处理", "Address wear while it is still local")}</h3>
+                    <p>{t("跟踪电机、水泵和齿轮箱的关键部件，趁小问题尚可处理时安排维护，让整机有机会服役更久。", "Track critical components in motors, pumps and gearboxes. Addressing wear early helps protect the rest of the machine and extend its working life.")}</p>
+                  </article>
+                </div>
+              </div>
+            </section>
+            <section className="section wrap" id="products">
+              <div className="architecture-intro">
+                <div className="section-heading">
+                  <div>
+                    <p className="eyebrow">{t("产品与技术", "PRODUCTS & TECHNOLOGY")}</p>
+                    <h2>
+                      {t("从现场感知，", "From the field,")}
+                      <br />
+                      {t("到智能协同。", "to intelligent action.")}
+                    </h2>
+                  </div>
+                  <p>
+                    {t(
+                      "按现场需求组合传感器、网关、软件与 AI 能力，融入客户已有的自动化和运维体系。",
+                      "Combine sensors, gateways, software, and AI to fit your site and work within your existing automation and maintenance systems.",
+                    )}
+                  </p>
+                </div>
+                <FlowVisual en={en} />
               </div>
               <div className="product-grid">
                 {productData.map((p) => (
@@ -307,60 +384,10 @@ function BilingualSite({ page, lang }: { page: PageKey; lang: "zh" | "en" }) {
               </div>
             </section>
             <RuleKnowledge lang={en ? "en" : "zh"} />
-            <section className="integration-section wrap">
-              <div className="section-heading">
-                <div>
-                  <p className="eyebrow">PLC / DCS INTEGRATION</p>
-                  <h2>
-                    {t("状态进系统，维护有依据。", "Connected status. Informed maintenance.")}
-                  </h2>
-                </div>
-                <p>
-                  {t(
-                    "让设备健康诊断融入现有自动化体系：结合转速、负载等工况理解异常，把诊断依据送回熟悉的操作界面。生产控制与健康诊断共享信息，各自保持清晰的执行边界。",
-                    "Bring equipment health into existing automation: interpret anomalies in the context of speed and load, and return diagnostic evidence to familiar operator interfaces. Production control and health diagnostics share information while retaining separate execution responsibilities.",
-                  )}
-                </p>
-              </div>
-              <div className="integration-grid">
-                {[
-                  [
-                    "01 / 现场端",
-                    "01 / AT THE EDGE",
-                    "采集与局部处理",
-                    "Sensing and local processing",
-                    "采集振动等设备信号，按现场条件关联转速、负载与运行模式。自研终端执行配置好的局部逻辑，为异常分析提供工况背景。",
-                    "Capture equipment signals such as vibration and, where available, associate speed, load, and operating mode. Our terminals execute configured local logic to give anomaly analysis its operating context.",
-                  ],
-                  [
-                    "02 / 控制端",
-                    "02 / IN AUTOMATION",
-                    "接入既有控制系统",
-                    "Connect to existing control",
-                    "向客户 PLC/DCS 提供状态和报警，与西门子 PLC/DCS 融合，并围绕菲尼克斯 PLCnext 开展研发融合。",
-                    "Provide status and alarms to customer PLC/DCS systems, integrate with Siemens environments, and develop integration around Phoenix Contact PLCnext.",
-                  ],
-                  [
-                    "03 / 运维端",
-                    "03 / IN MAINTENANCE",
-                    "衔接诊断与现场行动",
-                    "Connect diagnosis to action",
-                    "通过软件与按项目配置的 Agent 流程，关联诊断、现场复核和维护记录。人员确认处理结果，经验回到知识库。",
-                    "Software and project-configured agent workflows connect diagnostics, field verification, and maintenance records. People confirm the outcome, and the experience becomes reusable knowledge.",
-                  ],
-                ].map(([a, b, c, d, e, f]) => (
-                  <article key={a}>
-                    <span>{t(a, b)}</span>
-                    <h3>{t(c, d)}</h3>
-                    <p>{t(e, f)}</p>
-                  </article>
-                ))}
-              </div>
-            </section>
             <section className="software-section">
               <div className="wrap software-layout">
                 <div>
-                  <p className="eyebrow">02 / {t("设备智能", "EQUIPMENT INTELLIGENCE")}</p>
+                  <p className="eyebrow">{t("设备智能", "EQUIPMENT INTELLIGENCE")}</p>
                   <h2>
                     {t("看见变化，", "See the change.")}
                     <br />
@@ -401,42 +428,6 @@ function BilingualSite({ page, lang }: { page: PageKey; lang: "zh" | "en" }) {
                 </figure>
               </div>
             </section>
-            <section className="section wrap">
-              <div className="section-heading">
-                <div>
-                  <p className="eyebrow">03 / {t("项目实践", "IN PRACTICE")}</p>
-                  <h2>
-                    {t("把诊断，", "Diagnostics,")}
-                    <br />
-                    {t("带回现场验证。", "verified in the field.")}
-                  </h2>
-                </div>
-              </div>
-              <a className="case-feature" href={href("applications")}>
-                <div className="case-marker">
-                  <span>Fe</span>
-                  <small>STEEL INDUSTRY</small>
-                </div>
-                <div>
-                  <span className="pill">
-                    {t("钢铁 · 真实项目实践", "STEEL · PROJECT EXPERIENCE")}
-                  </span>
-                  <h3>
-                    {t(
-                      "巡检未见明显异常，检修确认轴承损伤。",
-                      "No obvious signs on inspection. Bearing damage confirmed during maintenance.",
-                    )}
-                  </h3>
-                  <p>
-                    {t(
-                      "交泰通过振动监测与故障分析识别轧机辊道轴承损伤线索。随后拆检确认滚珠损伤，客户及时完成更换。",
-                      "Vibration monitoring and analysis identified signs of bearing damage in a rolling mill roller table. A subsequent inspection confirmed damage to the bearing balls, and the customer replaced the bearing.",
-                    )}
-                  </p>
-                </div>
-                <ArrowUpRight className="case-arrow" />
-              </a>
-            </section>
           </>
         ) : (
           <Secondary page={page} en={en} href={href} />
@@ -444,7 +435,7 @@ function BilingualSite({ page, lang }: { page: PageKey; lang: "zh" | "en" }) {
         {page !== "contact" && (
           <section className="contact-band wrap">
             <div>
-              <p className="eyebrow">LET’S CONNECT</p>
+              <p className="eyebrow" lang="en">{page === "home" ? "Make Industrial Work Better." : "LET’S CONNECT"}</p>
               <h2>
                 {t("从一台关键设备，", "Start with one")}
                 <br />
@@ -452,7 +443,7 @@ function BilingualSite({ page, lang }: { page: PageKey; lang: "zh" | "en" }) {
               </h2>
             </div>
             <a className="button primary" href={href("contact")}>
-              {t("讨论你的应用", "Discuss your application")}
+              {page === "home" ? t("评估设备维护现状", "Assess your maintenance practices") : t("讨论你的应用", "Discuss your application")}
               <ArrowUpRight size={20} />
             </a>
           </section>

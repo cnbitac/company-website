@@ -61,7 +61,7 @@ export const ruleContent: Record<SiteLang, RuleContent> = {
     ],
     commercial: 'Delivery can combine core software capabilities, equipment diagnostic rule packages, and field adaptation with ongoing updates. Equipment coverage, validation conditions and service scope are defined for each project.',
     scope: 'Rules and models require validation for the actual equipment, measurement points and conditions. Agent supports workflow coordination. PLC / DCS systems and configured local logic execute equipment control.',
-    download: 'Download the LinkedTi brochure (Chinese PDF)',
+    download: 'Download the LinkedTi brochure (English PDF)',
     workflowTitle: 'From an abnormal signal to reusable experience.',
     workflowIntro: 'Connect diagnostic findings to action, and let each field confirmation inform the next maintenance decision.',
     steps: ['Equipment data', 'Rules & algorithm analysis', 'Diagnostic guidance', 'Field verification', 'Maintenance action', 'Outcome review & knowledge capture'],

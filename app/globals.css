@@ -615,6 +615,12 @@ h2 {
   line-height: 1.5;
   letter-spacing: -.035em;
 }
+.hero .hero-subtitle {
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  line-height: 1.45;
+  margin: 0 0 0.8rem;
+}
+#integration, #field-case { scroll-margin-top: 6rem; }
 .identity-evolution { padding-top: 60px; padding-bottom: 60px; }
 .identity-evolution h2 { font-size: clamp(28px, 3vw, 42px); line-height: 1.4; margin: 16px 0; }
 .identity-intro, .identity-continuity { max-width: 900px; color: #b9c8df; font-size: 16px; line-height: 1.9; }
