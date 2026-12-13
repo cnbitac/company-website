@@ -237,9 +237,9 @@ function BilingualSite({ page, lang }: { page: PageKey; lang: "zh" | "en" }) {
                   )}
                 </div>
                 <h1 className="brand-promise" lang="en">
-                  Beyond Monitoring.
+                  Not one more thing to manage.
                   <br />
-                  <em>Built for Control.</em>
+                  <em>One less thing to do.</em>
                 </h1>
                 {!en && <h2 className="hero-subtitle" style={{ textWrap: "balance" }}>不是多一件事要管，而是少一件事要做。</h2>}
                 <p>

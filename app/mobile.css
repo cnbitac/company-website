@@ -14,6 +14,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .mobile-nav a { min-height: 46px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 7px 5px; line-height: 1.5; }
   .hero.wrap,.international-site .hero.wrap { padding-top: 34px; padding-bottom: 40px; gap: 32px; }
   .hero h1.brand-promise,.japanese-site .hero h1.brand-promise,.international-site .hero h1.brand-promise { font-size: clamp(26px,7.1vw,34px); line-height: 1.5; letter-spacing: -.025em; margin-block: 20px; overflow-wrap: break-word; }
+  .hero h1.brand-promise[lang="en"] { font-size: clamp(1.125rem, 6.1vw, 2.125rem); }
   .hero-copy > p,.international-site .hero-copy > p { font-size: 16px; line-height: 1.85; }
   .eyebrow { font-size: 11px; line-height: 1.7; letter-spacing: .07em; }
   .actions { display: flex; flex-direction: column; align-items: stretch; gap: 12px; margin-top: 24px; }
