@@ -241,7 +241,7 @@ function BilingualSite({ page, lang }: { page: PageKey; lang: "zh" | "en" }) {
                   <br />
                   <em>Built for Control.</em>
                 </h1>
-                {!en && <h2 className="hero-subtitle">让中控看见异常，让检修提前安排。</h2>}
+                {!en && <h2 className="hero-subtitle" style={{ textWrap: "balance" }}>不是多一件事要管，而是少一件事要做。</h2>}
                 <p>
                   {t(
                     "电机、水泵和齿轮箱的振动变化，可以提前提示磨损。交泰把设备状态接入已有控制系统，让值班员看到报警，让维修班组有时间复核异常、备好配件、安排检修。",
